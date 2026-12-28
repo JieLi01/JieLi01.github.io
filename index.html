@@ -4,41 +4,219 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jie Li | Academic Homepage</title>
+    <meta name="description" content="Academic homepage of Jie Li, Undergraduate at Harbin Institute of Technology and Incoming Ph.D. student at Zhejiang University.">
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
         :root {
-            --primary: #183153;
-            --accent: #1d4ed8;
-            --accent-soft: #eff6ff;
-            --text-main: #1f2937;
-            --text-muted: #52606d;
-            --bg-page: #f8fafc;
+            --primary: #13294b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.08);
+            --accent-border: rgba(37, 99, 235, 0.22);
+            --text-main: #1e293b;
+            --text-muted: #526071;
+            --bg-page: #f6f8fc;
             --bg-card: #ffffff;
-            --border: #e5e7eb;
+            --bg-subtle: #f8fafc;
+            --bg-nav: rgba(255, 255, 255, 0.82);
+            --border: #e2e8f0;
+            --shadow-sm: 0 2px 10px rgba(19, 41, 75, 0.04);
+            --shadow-md: 0 12px 32px rgba(19, 41, 75, 0.07);
+            --shadow-photo: 0 14px 28px rgba(19, 41, 75, 0.14);
+            --status-dot: #10b981;
+        }
+
+        [data-theme="dark"] {
+            --primary: #f1f5f9;
+            --accent: #60a5fa;
+            --accent-hover: #93c5fd;
+            --accent-soft: rgba(96, 165, 250, 0.12);
+            --accent-border: rgba(96, 165, 250, 0.28);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --bg-page: #0b1120;
+            --bg-card: #111827;
+            --bg-subtle: #172033;
+            --bg-nav: rgba(17, 24, 39, 0.82);
+            --border: #1f2937;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
+            --shadow-photo: 0 14px 30px rgba(0, 0, 0, 0.45);
+            --status-dot: #34d399;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
             background-color: var(--bg-page);
+            background-image: radial-gradient(ellipse 85% 45% at 50% -10%, var(--accent-soft), transparent);
+            background-repeat: no-repeat;
             color: var(--text-main);
             margin: 0;
-            padding: 40px 20px;
+            padding: 0 18px 56px;
             line-height: 1.75;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* 顶部阅读进度条 */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #38bdf8);
+            z-index: 120;
+            transition: width 0.08s linear;
+        }
+
+        /* 顶部悬浮导航栏 */
+        .navbar {
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            max-width: 900px;
+            margin: 14px auto 26px;
+            padding: 10px 18px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 15.5px;
+            color: var(--primary);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .nav-brand:hover {
+            text-decoration: none;
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 6px 11px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            text-decoration: none;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-subtle);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent);
+            border-color: var(--accent-border);
+            background-color: var(--accent-soft);
+        }
+
+        .theme-toggle svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-sun { display: none; }
+        [data-theme="dark"] .icon-sun { display: block; }
+        [data-theme="dark"] .icon-moon { display: none; }
+
+        /* 主容器 */
         .container {
-            max-width: 880px;
+            max-width: 900px;
             margin: 0 auto;
             background-color: var(--bg-card);
-            padding: 52px 56px;
-            border-radius: 16px;
+            padding: 50px 54px;
+            border-radius: 20px;
             border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(24, 49, 83, 0.05);
+            box-shadow: var(--shadow-md);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         /* 头部：左文右图 */
@@ -46,8 +224,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 40px;
-            padding-bottom: 34px;
+            gap: 44px;
+            padding-bottom: 36px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -56,18 +234,46 @@
             min-width: 0;
         }
 
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            margin-bottom: 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--status-dot);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+            animation: pulse 2.4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+            50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.05); }
+        }
+
         h1 {
-            font-size: 38px;
-            font-weight: 700;
+            font-size: 40px;
+            font-weight: 750;
             color: var(--primary);
             margin: 0 0 8px;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
         }
 
         .position {
-            font-size: 18px;
-            font-weight: 500;
+            font-size: 17.5px;
+            font-weight: 550;
             color: var(--accent);
             margin-bottom: 12px;
         }
@@ -79,10 +285,43 @@
             line-height: 1.65;
         }
 
-        .contact-email {
-            font-size: 15px;
+        .contact-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 14.5px;
             color: var(--text-muted);
-            margin-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .copy-email-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-email-btn:hover {
+            color: var(--accent);
+            border-color: var(--accent-border);
+            background-color: var(--accent-soft);
+        }
+
+        .copy-email-btn svg {
+            width: 13px;
+            height: 13px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
         }
 
         .links {
@@ -95,20 +334,20 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 7px 14px;
+            padding: 8px 15px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 550;
             color: var(--primary);
-            background-color: #f3f6fa;
-            border: 1px solid #dbe4ee;
-            border-radius: 8px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             text-decoration: none;
             transition: all 0.2s ease;
         }
 
         .btn-link:hover {
             background-color: var(--accent-soft);
-            border-color: #bfdbfe;
+            border-color: var(--accent-border);
             color: var(--accent);
             transform: translateY(-1px);
             text-decoration: none;
@@ -120,35 +359,107 @@
             fill: currentColor;
         }
 
-        /* 照片容器：严格匹配 457x640 竖版比例 (约 5:7) */
+        /* 照片容器：严格匹配 457x640 竖版比例 */
         .profile-photo {
             flex-shrink: 0;
+            position: relative;
+        }
+
+        .photo-frame {
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: zoom-in;
+            border-radius: 16px;
+            display: block;
+            position: relative;
+            transition: transform 0.28s ease;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-3px);
         }
 
         .profile-photo img {
             display: block;
-            width: 190px;
-            height: 266px;
+            width: 192px;
+            height: auto;
+            aspect-ratio: 457 / 640;
             object-fit: cover;
             object-position: center top;
-            border-radius: 12px;
+            border-radius: 16px;
             border: 1px solid var(--border);
-            box-shadow: 0 8px 20px rgba(24, 49, 83, 0.1);
+            box-shadow: var(--shadow-photo);
         }
 
-        /* 通用章节标题 */
+        .photo-hint {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            background: rgba(15, 23, 42, 0.68);
+            color: #ffffff;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .photo-frame:hover .photo-hint {
+            opacity: 1;
+        }
+
+        /* 通用章节 */
         section {
-            margin-top: 38px;
+            margin-top: 42px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid var(--border);
         }
 
         h2 {
             font-size: 21px;
-            font-weight: 600;
+            font-weight: 650;
             color: var(--primary);
-            margin: 0 0 18px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-            letter-spacing: -0.01em;
+            margin: 0;
+            letter-spacing: -0.015em;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            border-radius: 999px;
+            background-color: var(--accent);
+        }
+
+        .section-tip {
+            font-size: 12.5px;
+            color: var(--text-muted);
         }
 
         p {
@@ -157,50 +468,129 @@
             color: var(--text-main);
         }
 
-        a {
-            color: var(--accent);
-            text-decoration: none;
+        p:last-child {
+            margin-bottom: 0;
         }
 
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* 研究方向标签 */
+        /* 可交互研究方向标签 */
         .interests {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
         }
 
-        .tag {
+        .tag-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             background-color: var(--accent-soft);
-            color: #1e40af;
-            border: 1px solid #dbeafe;
-            padding: 6px 15px;
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+            padding: 7px 15px;
             border-radius: 999px;
             font-size: 14px;
-            font-weight: 500;
-            transition: background-color 0.2s ease;
+            font-weight: 550;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .tag:hover {
-            background-color: #dbeafe;
+        .tag-btn:hover {
+            transform: translateY(-1px);
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
         }
 
-        /* 教育经历时间轴卡片 */
-        .education-list {
+        .tag-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+        }
+
+        .filter-banner {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            font-size: 13.5px;
+            color: var(--text-muted);
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .filter-banner.show {
+            display: flex;
+        }
+
+        .filter-reset {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .filter-reset:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* 教育经历时间轴 */
+        .timeline {
+            position: relative;
+            padding-left: 26px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 18px;
         }
 
-        .education-item {
-            padding: 16px 20px;
-            background-color: #fafbfc;
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 12px;
+            bottom: 12px;
+            width: 2px;
+            background-color: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 18px 20px;
+            background-color: var(--bg-subtle);
             border: 1px solid var(--border);
-            border-left: 3px solid var(--primary);
-            border-radius: 8px;
+            border-radius: 12px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .timeline-item:hover {
+            border-color: var(--accent-border);
+            transform: translateX(2px);
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -24px;
+            top: 23px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 2.5px solid var(--accent);
+        }
+
+        .timeline-item.is-upcoming::before {
+            background-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-soft);
         }
 
         .education-header {
@@ -209,20 +599,21 @@
             align-items: baseline;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .school {
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 16.5px;
+            font-weight: 650;
             color: var(--primary);
         }
 
         .year {
-            font-size: 13.5px;
-            font-weight: 500;
-            color: var(--text-muted);
-            background-color: #eef2f6;
+            font-size: 13px;
+            font-weight: 550;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            border: 1px solid var(--accent-border);
             padding: 2px 10px;
             border-radius: 999px;
         }
@@ -230,7 +621,7 @@
         .degree {
             font-size: 14.5px;
             color: var(--text-muted);
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         /* 论文列表 */
@@ -244,23 +635,32 @@
         }
 
         .pub-item {
-            padding: 18px 20px;
+            padding: 20px 22px;
             border: 1px solid var(--border);
-            border-radius: 10px;
-            background-color: #ffffff;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 14px;
+            background-color: var(--bg-card);
+            transition: all 0.25s ease;
         }
 
         .pub-item:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 4px 12px rgba(24, 49, 83, 0.04);
+            border-color: var(--accent-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pub-item.is-highlighted {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .pub-item.is-dimmed {
+            opacity: 0.42;
         }
 
         .pub-title {
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 16.5px;
+            font-weight: 650;
             color: var(--primary);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             line-height: 1.45;
         }
 
@@ -271,18 +671,49 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 12px;
         }
 
         .venue-badge {
             display: inline-block;
             font-size: 12px;
-            font-weight: 600;
-            color: #1e40af;
+            font-weight: 650;
+            color: var(--accent);
             background-color: var(--accent-soft);
-            border: 1px solid #bfdbfe;
-            padding: 2px 8px;
-            border-radius: 4px;
+            border: 1px solid var(--accent-border);
+            padding: 2px 9px;
+            border-radius: 6px;
             letter-spacing: 0.02em;
+        }
+
+        .pub-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mini-tag {
+            font-size: 12px;
+            color: var(--text-muted);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .empty-filter-msg {
+            display: none;
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px dashed var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .empty-filter-msg.show {
+            display: block;
         }
 
         /* 页脚 */
@@ -290,20 +721,154 @@
             margin-top: 48px;
             padding-top: 22px;
             border-top: 1px solid var(--border);
-            color: #6b7280;
+            color: var(--text-muted);
             font-size: 13.5px;
             text-align: center;
         }
 
+        /* 照片灯箱弹窗 */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(10, 15, 28, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 420px;
+            width: 100%;
+            transform: scale(0.95);
+            transition: transform 0.22s ease;
+        }
+
+        .lightbox.open .lightbox-inner {
+            transform: scale(1);
+        }
+
+        .lightbox img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #1e293b;
+            color: #ffffff;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 90;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-nav);
+            backdrop-filter: blur(10px);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.22s ease;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            color: var(--accent);
+            border-color: var(--accent-border);
+            transform: translateY(-2px);
+        }
+
+        /* 轻量 Toast 提示 */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 26px;
+            transform: translateX(-50%) translateY(14px);
+            z-index: 250;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        [data-theme="dark"] .toast {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
         /* 移动端适配 */
-        @media (max-width: 680px) {
+        @media (max-width: 720px) {
             body {
-                padding: 16px 12px;
+                padding: 0 12px 42px;
+            }
+
+            .navbar {
+                top: 8px;
+                padding: 8px 12px;
+                margin-bottom: 16px;
+            }
+
+            .nav-links {
+                display: none;
             }
 
             .container {
                 padding: 30px 22px;
-                border-radius: 12px;
+                border-radius: 16px;
             }
 
             .profile-header {
@@ -313,33 +878,74 @@
             }
 
             .profile-photo img {
-                width: 160px;
-                height: 224px;
+                width: 162px;
             }
 
+            .contact-row,
             .links {
                 justify-content: center;
             }
 
             h1 {
-                font-size: 30px;
+                font-size: 32px;
             }
 
             .education-header {
                 flex-direction: column;
-                gap: 4px;
+                gap: 6px;
             }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .status-dot { animation: none; }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="navbar" aria-label="Primary Navigation">
+    <a class="nav-brand" href="#">Jie Li</a>
+    <div class="nav-right">
+        <div class="nav-links">
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#research">Research</a>
+            <a class="nav-link" href="#education">Education</a>
+            <a class="nav-link" href="#publications">Publications</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<main class="container">
 
     <!-- 个人基本信息与照片 -->
     <header class="profile-header">
         <div class="profile-info">
+            <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>HIT B.Eng. → ZJU Direct Ph.D. (2027)</span>
+            </div>
+
             <h1>Jie Li</h1>
 
             <div class="position">
@@ -351,8 +957,15 @@
                 Incoming Ph.D. at Institute of Industrial Control, College of Control Science and Engineering, Zhejiang University
             </div>
 
-            <div class="contact-email">
-                Email: <a href="mailto:lijie7896@gmail.com">lijie7896@gmail.com</a>
+            <div class="contact-row">
+                <span>Email: <a href="mailto:lijie7896@gmail.com">lijie7896@gmail.com</a></span>
+                <button class="copy-email-btn" id="copyEmailBtn" type="button" aria-label="Copy email address">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span>Copy</span>
+                </button>
             </div>
 
             <div class="links">
@@ -372,13 +985,18 @@
         </div>
 
         <div class="profile-photo">
-            <img src="JieLi-Photo.jpg" alt="Portrait of Jie Li" width="457" height="640">
+            <button class="photo-frame" id="photoTrigger" type="button" aria-label="View portrait in larger size">
+                <img src="JieLi-Photo.jpg" alt="Portrait of Jie Li" width="457" height="640">
+                <span class="photo-hint">Zoom</span>
+            </button>
         </div>
     </header>
 
     <!-- 个人简介 -->
-    <section>
-        <h2>About Me</h2>
+    <section id="about" class="reveal">
+        <div class="section-header">
+            <h2>About Me</h2>
+        </div>
 
         <p>
             I am currently an undergraduate student majoring in
@@ -396,24 +1014,34 @@
         </p>
     </section>
 
-    <!-- 研究方向 -->
-    <section>
-        <h2>Research Interests</h2>
+    <!-- 研究方向（可交互筛选论文） -->
+    <section id="research" class="reveal">
+        <div class="section-header">
+            <h2>Research Interests</h2>
+            <span class="section-tip">Click a topic to highlight related work</span>
+        </div>
 
-        <div class="interests">
-            <span class="tag">Distributed Algorithms</span>
-            <span class="tag">Diffusion Models</span>
-            <span class="tag">Data Science</span>
-            <span class="tag">Agents</span>
+        <div class="interests" role="group" aria-label="Filter publications by research interest">
+            <button class="tag-btn" type="button" data-topic="distributed" aria-pressed="false">Distributed Algorithms</button>
+            <button class="tag-btn" type="button" data-topic="diffusion" aria-pressed="false">Diffusion Models</button>
+            <button class="tag-btn" type="button" data-topic="data-science" aria-pressed="false">Data Science</button>
+            <button class="tag-btn" type="button" data-topic="agents" aria-pressed="false">Agents</button>
+        </div>
+
+        <div class="filter-banner" id="filterBanner" aria-live="polite">
+            <span id="filterText"></span>
+            <button class="filter-reset" id="filterResetBtn" type="button">Show all</button>
         </div>
     </section>
 
-    <!-- 教育经历 -->
-    <section>
-        <h2>Education</h2>
+    <!-- 教育经历时间轴 -->
+    <section id="education" class="reveal">
+        <div class="section-header">
+            <h2>Education</h2>
+        </div>
 
-        <div class="education-list">
-            <div class="education-item">
+        <div class="timeline">
+            <div class="timeline-item is-upcoming">
                 <div class="education-header">
                     <span class="school">Zhejiang University</span>
                     <span class="year">Starting Sep 2027 (Incoming)</span>
@@ -423,7 +1051,7 @@
                 </div>
             </div>
 
-            <div class="education-item">
+            <div class="timeline-item">
                 <div class="education-header">
                     <span class="school">Harbin Institute of Technology</span>
                     <span class="year">Aug 2023 – Present</span>
@@ -436,11 +1064,13 @@
     </section>
 
     <!-- 论文列表 -->
-    <section>
-        <h2>Publications</h2>
+    <section id="publications" class="reveal">
+        <div class="section-header">
+            <h2>Publications</h2>
+        </div>
 
-        <ul class="pub-list">
-            <li class="pub-item">
+        <ul class="pub-list" id="pubList">
+            <li class="pub-item" data-topics="distributed,diffusion,data-science">
                 <div class="pub-title">
                     Privacy-Preserving Synthetic Traffic Data Generation via Vertical Federated Diffusion Model
                 </div>
@@ -448,8 +1078,18 @@
                     <span class="venue-badge">IEEE ITSC 2026</span>
                     <span><em>IEEE International Conference on Intelligent Transportation Systems (ITSC)</em>, 2026.</span>
                 </div>
+
+                <div class="pub-topics">
+                    <span class="mini-tag">Distributed Algorithms</span>
+                    <span class="mini-tag">Diffusion Models</span>
+                    <span class="mini-tag">Data Science</span>
+                </div>
             </li>
         </ul>
+
+        <div class="empty-filter-msg" id="emptyFilterMsg">
+            No listed publications under this topic yet — stay tuned!
+        </div>
     </section>
 
     <!-- 页脚 -->
@@ -457,7 +1097,222 @@
         © 2026 Jie Li · Powered by GitHub Pages
     </footer>
 
+</main>
+
+<!-- 头像放大预览 -->
+<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Portrait preview">
+    <div class="lightbox-inner">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">&times;</button>
+        <img src="JieLi-Photo.jpg" alt="Portrait of Jie Li">
+    </div>
 </div>
+
+<!-- 返回顶部 -->
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+    </svg>
+</button>
+
+<!-- 提示弹窗 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+    (function () {
+        var toastTimer = null;
+        var toastEl = document.getElementById('toast');
+
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toastEl.classList.remove('show');
+            }, 2200);
+        }
+
+        function copyText(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function () {
+                    showToast(successMsg);
+                }).catch(function () {
+                    fallbackCopy(text, successMsg);
+                });
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Copy failed — please copy manually.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* 1. 浅色 / 深色主题切换 */
+        var themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', function () {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            var next = isDark ? 'light' : 'dark';
+            if (next === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            try {
+                localStorage.setItem('theme', next);
+            } catch (e) {}
+        });
+
+        /* 2. 复制邮箱 */
+        document.getElementById('copyEmailBtn').addEventListener('click', function () {
+            copyText('lijie7896@gmail.com', 'Email copied: lijie7896@gmail.com');
+        });
+
+        /* 3. 研究方向标签联动论文筛选 */
+        var tagButtons = document.querySelectorAll('.tag-btn');
+        var pubItems = document.querySelectorAll('.pub-item');
+        var filterBanner = document.getElementById('filterBanner');
+        var filterText = document.getElementById('filterText');
+        var filterResetBtn = document.getElementById('filterResetBtn');
+        var emptyFilterMsg = document.getElementById('emptyFilterMsg');
+        var activeTopic = null;
+
+        function applyTopicFilter(topic, label) {
+            activeTopic = topic;
+            var matchCount = 0;
+
+            tagButtons.forEach(function (btn) {
+                var isMatch = btn.dataset.topic === topic;
+                btn.classList.toggle('active', isMatch);
+                btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+            });
+
+            if (!topic) {
+                pubItems.forEach(function (item) {
+                    item.classList.remove('is-highlighted', 'is-dimmed');
+                });
+                filterBanner.classList.remove('show');
+                emptyFilterMsg.classList.remove('show');
+                return;
+            }
+
+            pubItems.forEach(function (item) {
+                var topics = (item.dataset.topics || '').split(',');
+                var matched = topics.indexOf(topic) !== -1;
+                item.classList.toggle('is-highlighted', matched);
+                item.classList.toggle('is-dimmed', !matched);
+                if (matched) matchCount++;
+            });
+
+            filterText.textContent = 'Filtering by "' + label + '" (' + matchCount + ' matched publication' + (matchCount === 1 ? '' : 's') + ')';
+            filterBanner.classList.add('show');
+            emptyFilterMsg.classList.toggle('show', matchCount === 0);
+        }
+
+        tagButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var topic = btn.dataset.topic;
+                if (activeTopic === topic) {
+                    applyTopicFilter(null, '');
+                } else {
+                    applyTopicFilter(topic, btn.textContent.trim());
+                    document.getElementById('publications').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+        });
+
+        filterResetBtn.addEventListener('click', function () {
+            applyTopicFilter(null, '');
+        });
+
+        /* 4. 头像放大灯箱 */
+        var lightbox = document.getElementById('photoLightbox');
+        var photoTrigger = document.getElementById('photoTrigger');
+        var lightboxClose = document.getElementById('lightboxClose');
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+        }
+
+        photoTrigger.addEventListener('click', function () {
+            lightbox.classList.add('open');
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                closeLightbox();
+            }
+        });
+
+        /* 5. 滚动进度条、返回顶部与导航高亮 */
+        var scrollProgress = document.getElementById('scrollProgress');
+        var backToTop = document.getElementById('backToTop');
+        var navLinks = document.querySelectorAll('.nav-link');
+        var sections = document.querySelectorAll('main section[id]');
+
+        function onScroll() {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            scrollProgress.style.width = pct + '%';
+
+            backToTop.classList.toggle('show', scrollTop > 280);
+
+            var currentId = '';
+            sections.forEach(function (sec) {
+                if (scrollTop + 140 >= sec.offsetTop) {
+                    currentId = sec.id;
+                }
+            });
+            navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+            });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        backToTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* 6. 章节渐显动画 */
+        var revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries, obs) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            revealEls.forEach(function (el) {
+                observer.observe(el);
+            });
+        } else {
+            revealEls.forEach(function (el) {
+                el.classList.add('is-visible');
+            });
+        }
+    })();
+</script>
 
 </body>
 </html>
